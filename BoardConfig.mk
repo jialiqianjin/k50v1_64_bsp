@@ -78,7 +78,7 @@ TARGET_BOARD_PLATFORM := mt6750
 # Recovery
 BOARD_INCLUDE_RECOVERY_DTBO := true
 TARGET_USERIMAGES_USE_EXT4 := true
-# 关闭 F2FS 支持，节省体积
+# 关闭 F2FS 省体积
 # TARGET_USERIMAGES_USE_F2FS := true
 
 # Security patch
@@ -86,13 +86,13 @@ PLATFORM_SECURITY_PATCH := 2099-12-31
 VENDOR_SECURITY_PATCH := 2099-12-31
 PLATFORM_VERSION := 16.1.0
 
-# TWRP 基础界面
+# TWRP 基础
 TW_THEME := portrait_hdpi
 TW_SCREEN_BLANK_ON_BOOT := true
 TW_INPUT_BLACKLIST := "hbtp_vm"
 TW_USE_TOOLBOX := true
 
-# 精简开关（保留文件管理器、MTP、ADB、刷机、电源菜单）
+# 精简开关（保留 MTP、文件管理器、ADB、刷机）
 TW_EXTRA_LANGUAGES := false
 TW_EXCLUDE_TWRPAPP := true
 TW_EXCLUDE_PYTHON := true
@@ -129,18 +129,20 @@ TARGET_USES_LOGD := false
 TW_USE_MINIMAL_GUI := true
 TW_EXCLUDE_SCREENRECORD := true
 TW_EXCLUDE_ADB_BACKUP := true
-
-# 新增安全精简（不破坏核心功能）
 TW_EXCLUDE_SCREENSHOT := true
 TW_EXCLUDE_LOGO := true
 TW_EXCLUDE_QUICK_SETTINGS := true
-TW_INCLUDE_RESETPROP := false
-TW_INCLUDE_LIBRESETPROP := false
+
+# 修复编译依赖，不能关闭
+TW_INCLUDE_RESETPROP := true
+TW_INCLUDE_LIBRESETPROP := true
+
 TW_INCLUDE_NTFS_3G := false
 TW_INCLUDE_FUSE_EXFAT := false
 TW_INCLUDE_FUSE_NTFS := false
 TW_INCLUDE_FUSE_SDFAT := false
 
-# 压缩 ramdisk
+# 启用 LZMA 压缩
 LZMA_RAMDISK_TARGETS := recovery
-
+# 尝试最高压缩等级（部分版本源码才会读取这个参数）
+BOARD_RAMDISK_COMPRESSION_ARGS := -9
