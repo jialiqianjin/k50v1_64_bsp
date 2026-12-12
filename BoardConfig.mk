@@ -94,8 +94,18 @@ TW_SCREEN_BLANK_ON_BOOT := true
 TW_INPUT_BLACKLIST := "hbtp_vm"
 TW_USE_TOOLBOX := true
 
-# 精简，减少体积
-TW_EXTRA_LANGUAGES := false
+# 语言：开启额外语言，默认简体中文
+TW_EXTRA_LANGUAGES := true
+TW_DEFAULT_LANGUAGE := zh_CN
 
-# 启用 LZ4 压缩 ramdisk（压缩率更高，体积更小）
+# 精简配置
+TW_EXCLUDE_TWRPAPP := true
+TW_EXCLUDE_PYTHON := true
+TW_EXCLUDE_BASH := true
+TW_EXCLUDE_LPTOOLS := true
+TW_EXCLUDE_LPDUMP := true
+TW_NO_EXFAT := true
+
+# LZ4 压缩 ramdisk
 BOARD_RAMDISK_USE_LZ4 := true
+
