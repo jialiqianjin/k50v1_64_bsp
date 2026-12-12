@@ -94,3 +94,14 @@ TW_EXTRA_LANGUAGES := true
 TW_SCREEN_BLANK_ON_BOOT := true
 TW_INPUT_BLACKLIST := "hbtp_vm"
 TW_USE_TOOLBOX := true
+
+# 精简，减少体积
+TW_EXTRA_LANGUAGES := false
+TW_EXCLUDE_DEFAULT_USB_INIT := true
+TW_EXCLUDE_SUPERSU := true
+TW_EXCLUDE_ENCRYPTED_BACKUPS := true
+TW_NO_LEGACY_PROPS := true
+TW_USE_NEW_MINADBD := true
+
+# 启用 LZ4 压缩 ramdisk（压缩率更高，体积更小）
+BOARD_RAMDISK_USE_LZ4 := true
