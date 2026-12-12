@@ -95,8 +95,7 @@ TW_INPUT_BLACKLIST := "hbtp_vm"
 TW_USE_TOOLBOX := true
 
 # 语言：开启额外语言，默认简体中文
-TW_EXTRA_LANGUAGES := true
-TW_DEFAULT_LANGUAGE := zh_CN
+TW_EXTRA_LANGUAGES := false
 
 # 精简配置
 TW_EXCLUDE_TWRPAPP := true
@@ -105,7 +104,13 @@ TW_EXCLUDE_BASH := true
 TW_EXCLUDE_LPTOOLS := true
 TW_EXCLUDE_LPDUMP := true
 TW_NO_EXFAT := true
-
-# LZ4 压缩 ramdisk
-BOARD_RAMDISK_USE_LZ4 := true
-
+TW_NO_CPU_TEMP := true
+TW_NO_HAPTICS := true
+TW_EXCLUDE_AUTOBACKUP := true
+TW_NO_SCREEN_TIMEOUT := true
+TW_INCLUDE_CRYPTO := false
+TW_EXCLUDE_SUPERSU := true
+TW_EXCLUDE_MULTIUSER := true
+TW_EXCLUDE_THEMES := true
+TW_INCLUDE_FB2PNG := false
+TW_OEM_BUILD := true
