@@ -78,8 +78,8 @@ TARGET_BOARD_PLATFORM := mt6750
 # Recovery
 BOARD_INCLUDE_RECOVERY_DTBO := true
 TARGET_USERIMAGES_USE_EXT4 := true
-# 如果你完全不用 F2FS，注释掉下一行，再省一点
-TARGET_USERIMAGES_USE_F2FS := true
+# 关闭 F2FS 支持，节省体积
+# TARGET_USERIMAGES_USE_F2FS := true
 
 # Security patch
 PLATFORM_SECURITY_PATCH := 2099-12-31
@@ -92,7 +92,7 @@ TW_SCREEN_BLANK_ON_BOOT := true
 TW_INPUT_BLACKLIST := "hbtp_vm"
 TW_USE_TOOLBOX := true
 
-# 精简开关（全部不影响：文件管理器、MTP、刷Zip）
+# 精简开关（保留文件管理器、MTP、ADB、刷机、电源菜单）
 TW_EXTRA_LANGUAGES := false
 TW_EXCLUDE_TWRPAPP := true
 TW_EXCLUDE_PYTHON := true
@@ -129,7 +129,18 @@ TARGET_USES_LOGD := false
 TW_USE_MINIMAL_GUI := true
 TW_EXCLUDE_SCREENRECORD := true
 TW_EXCLUDE_ADB_BACKUP := true
+
+# 新增安全精简（不破坏核心功能）
+TW_EXCLUDE_SCREENSHOT := true
+TW_EXCLUDE_LOGO := true
+TW_EXCLUDE_QUICK_SETTINGS := true
+TW_INCLUDE_RESETPROP := false
+TW_INCLUDE_LIBRESETPROP := false
+TW_INCLUDE_NTFS_3G := false
+TW_INCLUDE_FUSE_EXFAT := false
+TW_INCLUDE_FUSE_NTFS := false
+TW_INCLUDE_FUSE_SDFAT := false
+
+# 压缩 ramdisk
 LZMA_RAMDISK_TARGETS := recovery
 
-# 不写 TW_EXCLUDE_MTP，保留MTP
-# 不关闭文件管理器相关开关，文件管理器保留
