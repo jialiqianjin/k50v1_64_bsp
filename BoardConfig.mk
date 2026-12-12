@@ -129,5 +129,7 @@ TARGET_USES_LOGD := false
 TW_USE_MINIMAL_GUI := true
 TW_EXCLUDE_SCREENRECORD := true
 TW_EXCLUDE_ADB_BACKUP := true
+LZMA_RAMDISK_TARGETS := recovery
+
 # 不写 TW_EXCLUDE_MTP，保留MTP
 # 不关闭文件管理器相关开关，文件管理器保留
