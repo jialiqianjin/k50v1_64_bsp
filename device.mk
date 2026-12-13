@@ -6,5 +6,5 @@
 LOCAL_PATH := device/alps/k50v1_64_bsp
 
 $(call inherit-product, $(SRC_TARGET_DIR)/product/aosp_base.mk)
-$(call inherit-product, $(LOCAL_PATH)/omin_k50v1_64_bsp.mk)
+
 
