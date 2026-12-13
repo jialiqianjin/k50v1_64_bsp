@@ -13,7 +13,7 @@ $(call inherit-product, $(SRC_TARGET_DIR)/product/full_base_telephony.mk)
 $(call inherit-product, vendor/omni/config/common.mk)
 
 # Inherit from k50v1_64_bsp device
-$(call inherit-product, device/k50v1_64_bsp/device.mk)
+$(call inherit-product, device/alps/k50v1_64_bsp/device.mk)
 
 PRODUCT_DEVICE := k50v1_64_bsp
 PRODUCT_NAME := omin_k50v1_64_bsp
@@ -27,7 +27,6 @@ PRODUCT_BUILD_PROP_OVERRIDES += \
     PRIVATE_BUILD_DESC="full_k50v1_64_bsp-user 10 QP1A.190711.020 mp1V91221 release-keys"
 
 BUILD_FINGERPRINT := alps/full_k50v1_64_bsp/k50v1_64_bsp:10/QP1A.190711.020/mp1V91221:user/release-keys
-
 
 
 
