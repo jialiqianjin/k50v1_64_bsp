@@ -9,14 +9,14 @@
 $(call inherit-product, $(SRC_TARGET_DIR)/product/core_64_bit.mk)
 $(call inherit-product, $(SRC_TARGET_DIR)/product/full_base_telephony.mk)
 
-# PBRP 公共配置
-$(call inherit-product, vendor/pb/config/common.mk)
+# 改成 TWRP 公共配置，删掉 omni
+$(call inherit-product, vendor/twrp/config/common.mk)
 
 # Inherit from k50v1_64_bsp device
 $(call inherit-product, device/alps/k50v1_64_bsp/device.mk)
 
 PRODUCT_DEVICE := k50v1_64_bsp
-PRODUCT_NAME := pb_k50v1_64_bsp
+PRODUCT_NAME := twrp_k50v1_64_bsp
 PRODUCT_BRAND := alps
 PRODUCT_MODEL := k50v1_64_bsp
 PRODUCT_MANUFACTURER := alps
@@ -27,5 +27,6 @@ PRODUCT_BUILD_PROP_OVERRIDES += \
     PRIVATE_BUILD_DESC="full_k50v1_64_bsp-user 10 QP1A.190711.020 mp1V91221 release-keys"
 
 BUILD_FINGERPRINT := alps/full_k50v1_64_bsp/k50v1_64_bsp:10/QP1A.190711.020/mp1V91221:user/release-keys
+
 
 
