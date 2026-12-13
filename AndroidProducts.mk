@@ -6,9 +6,9 @@
 #
 
 PRODUCT_MAKEFILES := \
-    $(LOCAL_DIR)/pb_k50v1_64_bsp.mk
+    $(LOCAL_DIR)/twrp_k50v1_64_bsp.mk
 
 COMMON_LUNCH_CHOICES := \
-    pb_k50v1_64_bsp-user \
-    pb_k50v1_64_bsp-userdebug \
-    pb_k50v1_64_bsp-eng
+    twrp_k50v1_64_bsp-user \
+    twrp_k50v1_64_bsp-userdebug \
+    twrp_k50v1_64_bsp-eng
