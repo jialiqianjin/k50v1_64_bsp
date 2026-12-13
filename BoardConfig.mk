@@ -86,15 +86,7 @@ PLATFORM_SECURITY_PATCH := 2099-12-31
 VENDOR_SECURITY_PATCH := 2099-12-31
 PLATFORM_VERSION := 16.1.0
 
-# ---------------- PBRP 专属配置 ----------------
-PB_DISPLAY_NAME := "k50v1_64_bsp"
-PB_TARGET_SCREEN_DPI := 210
-PB_OFFICIAL := false
-PB_VERSION := "4.0"
-# PBRP 深色主题
-PB_THEME := black
-
-# 基础显示
+# TWRP 基础
 TW_THEME := portrait_hdpi
 TW_SCREEN_BLANK_ON_BOOT := true
 TW_INPUT_BLACKLIST := "hbtp_vm"
@@ -129,6 +121,7 @@ TW_INCLUDE_INJECTTWRP := false
 TW_NO_ANIMATION := true
 TW_INCLUDE_DUMLOCK := false
 TARGET_USES_MKE2FS := false
+TW_EXCLUDE_NANO := true
 TW_EXCLUDE_SECURE_ERASE := true
 TWRP_INCLUDE_LOGCAT := false
 TW_DISABLE_TTF := true
@@ -140,7 +133,7 @@ TW_EXCLUDE_SCREENSHOT := true
 TW_EXCLUDE_LOGO := true
 TW_EXCLUDE_QUICK_SETTINGS := true
 
-# 依赖不能关
+# 修复编译依赖，不能关闭
 TW_INCLUDE_RESETPROP := true
 TW_INCLUDE_LIBRESETPROP := true
 
@@ -149,6 +142,7 @@ TW_INCLUDE_FUSE_EXFAT := false
 TW_INCLUDE_FUSE_NTFS := false
 TW_INCLUDE_FUSE_SDFAT := false
 
-# 压缩
+# 启用 LZMA 压缩
 LZMA_RAMDISK_TARGETS := recovery
+# 尝试最高压缩等级（部分版本源码才会读取这个参数）
 BOARD_RAMDISK_COMPRESSION_ARGS := -9
