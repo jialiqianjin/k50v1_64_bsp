@@ -6,9 +6,9 @@
 #
 
 PRODUCT_MAKEFILES := \
-    $(LOCAL_DIR)/twrp_k50v1_64_bsp.mk
+    $(LOCAL_DIR)/omin_k50v1_64_bsp.mk
 
 COMMON_LUNCH_CHOICES := \
-    twrp_k50v1_64_bsp-user \
-    twrp_k50v1_64_bsp-userdebug \
-    twrp_k50v1_64_bsp-eng
+    omin_k50v1_64_bsp-user \
+    omin_k50v1_64_bsp-userdebug \
+    omin_k50v1_64_bsp-eng
