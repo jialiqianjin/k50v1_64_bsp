@@ -2,6 +2,16 @@ name: Build TWRP
 
 on:
   workflow_dispatch:
+  push:
+    branches: [main]
+    paths:
+      - '.github/workflows/build-twrp.yml'
+      - 'BoardConfig.mk'
+      - 'device.mk'
+      - 'omin_k50v1_64_bsp.mk'
+      - 'recovery.fstab'
+      - 'prebuilt/**'
+      - 'recovery/**'
 
 jobs:
   build:
@@ -43,11 +53,12 @@ jobs:
           rm -rf device/alps/k50v1_64_bsp
           git clone --depth=1 https://github.com/jialiqianjin/k50v1_64_bsp device/alps/k50v1_64_bsp
 
-      - name: Shrink recovery (fit 16 MB partition)
+      - name: Shrink recovery to fit 16 MB
         run: |
           cd ~/twrp/device/alps/k50v1_64_bsp
           echo 'LZMA_RAMDISK_TARGETS := recovery' >> BoardConfig.mk
-          grep -q 'TW_EXTRA_LANGUAGES' BoardConfig.mk || echo 'TW_EXTRA_LANGUAGES := false' >> BoardConfig.mk
+          sed -i 's/^TW_EXTRA_LANGUAGES := true/TW_EXTRA_LANGUAGES := false/' BoardConfig.mk
+          grep -nE 'LZMA_RAMDISK_TARGETS|TW_EXTRA_LANGUAGES' BoardConfig.mk
 
       - name: Build recovery
         run: |
@@ -63,7 +74,8 @@ jobs:
           IMG=~/twrp/out/target/product/k50v1_64_bsp/recovery.img
           ls -l "$IMG"
           SIZE=$(stat -c%s "$IMG")
-          echo "recovery.img = $SIZE 字节 (上限 16777216)"
+          echo "recovery.img = $SIZE bytes (limit 16777216)"
+          echo "### recovery.img: $SIZE bytes / 上限 16777216" >> $GITHUB_STEP_SUMMARY
           if [ "$SIZE" -gt 16777216 ]; then echo "::warning::超出 16 MB 分区上限"; fi
 
       - name: Upload recovery
